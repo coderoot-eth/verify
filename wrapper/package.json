@@ -1,6 +1,6 @@
 {
   "name": "coderoot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Runs the coderoot command from @coderoot-eth/verify, so `npx coderoot verify` works.",
   "license": "Apache-2.0",
   "repository": { "type": "git", "url": "git+https://github.com/coderoot-eth/verify.git", "directory": "wrapper" },
