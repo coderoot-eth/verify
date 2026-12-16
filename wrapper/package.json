@@ -9,5 +9,5 @@
   "files": ["bin", "README.md", "LICENSE", "NOTICE"],
   "publishConfig": { "access": "public", "provenance": true },
   "engines": { "node": ">=20" },
-  "dependencies": { "@coderoot-eth/verify": "^0.1.0" }
+  "dependencies": { "@coderoot-eth/verify": "^0.1.2" }
 }
