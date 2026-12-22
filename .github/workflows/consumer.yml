@@ -1,6 +1,6 @@
 # What a consumer's deploy step sees, through coderoot-eth/action against the
-# live verify endpoint: an attested release passes, a revoked one is refused
-# with exit 1, an unregistered one with exit 2.
+# live verify endpoint. A verified release passes. Revocations on Base or in
+# the gate block deployment with exit 1. Unregistered bytes return exit 2.
 #
 # A manual run can also check one published npm release: it downloads that
 # exact tarball, hashes it, and expects the verdict given.
@@ -40,13 +40,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Public Verify indexes Base mainnet (8453). Use the runtime bytecode
+          # hashes for the two stores.
           - case: attested
-            release: "@vitrotech/gate-spike-b@0.0.5"
-            hash: sha256:7dd824efb4da328856e3a9182cf51af89685ec4c9cb9dd8876eead8348911402
+            release: "Base Store 2 @ 5fac3368ff29e1d7ffd5fe814a209de1b68d7145"
+            hash: sha256:7302921534747c9e27fd3a13b8aa9fd79d9b5d25b2b2738e5e0e93cb69194a1a
             verdict: verified
             exit-code: "0"
             outcome: success
           - case: revoked
+            release: "Base Store 1 @ 32520a7f221c0968fb4eb90bee237012cabaebb7"
+            hash: sha256:59bbafb325da052d52252200ec8634120572382c73fc075a4e748e9f8134119a
+            verdict: revoked
+            exit-code: "1"
+            outcome: failure
+          - case: gate-revoked
             release: "@vitrotech/gate-spike-a@0.0.3"
             hash: sha256:a7839cbbf036fd2a4ee4fc9c9c6fc90c58f3c15336fa436af0d8900abe17016c
             verdict: revoked
@@ -67,6 +75,7 @@ jobs:
         with:
           mode: verify
           hash: ${{ matrix.hash }}
+          artifact-name: coderoot-verify-${{ matrix.case }}
       - name: Deploy
         id: deploy
         if: steps.verify.outcome == 'success'
