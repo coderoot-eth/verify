@@ -71,7 +71,7 @@ jobs:
       - name: Verify ${{ matrix.release }}
         id: verify
         continue-on-error: true
-        uses: coderoot-eth/action@4367129c8915b9f6733044cb02d5a5adf8e301b3 # v1.2.0
+        uses: coderoot-eth/action@4ff66a475c88f2828ae530abb985e714c9b23cb7 # v1.2.1
         with:
           mode: verify
           hash: ${{ matrix.hash }}
@@ -118,7 +118,7 @@ jobs:
       - name: Verify ${{ inputs.release }}
         id: verify
         continue-on-error: true
-        uses: coderoot-eth/action@4367129c8915b9f6733044cb02d5a5adf8e301b3 # v1.2.0
+        uses: coderoot-eth/action@4ff66a475c88f2828ae530abb985e714c9b23cb7 # v1.2.1
         with:
           mode: verify
           hash: ${{ steps.tarball.outputs.hash }}
